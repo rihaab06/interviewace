@@ -1,0 +1,4 @@
+Model Architecture,Acc Mean,Acc Std,Macro-F1 Mean,Macro-F1 Std,CPU Latency (ms),Parameters,Size (MB)
+Majority Class Baseline,0.423,0.000,0.198,0.000,0.0,0,0.00
+Custom 4-Stage CNN,0.690,0.004,0.674,0.005,3.8,452131,1.81
+MobileNetV3-Small (Transfer),0.747,0.004,0.738,0.006,8.4,1667411,6.67

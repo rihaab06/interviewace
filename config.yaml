@@ -1,0 +1,87 @@
+# InterviewAce Configuration (ML Pipeline + Progress & Level Rules)
+# Fixed random seeds for 3-run experimental evaluation
+seeds:
+  - 42
+  - 1337
+  - 2026
+
+# Input image specifications
+input:
+  image_size: 96          # 96x96 optimal Pareto trade-off between detail & CPU latency
+  channels: 1            # 1-channel grayscale (avoids skin/lighting color confounding)
+  replicate_rgb: true    # Replicate to 3 identical channels for MobileNet backbones
+
+# Label taxonomy: 3 heuristic delivery signal proxies
+classes:
+  0: "Engaged / Neutral"
+  1: "Nervous / Uncertain"
+  2: "Disengaged"
+
+# FER2013 original classes remapped to the 3 target proxies
+fer2013_mapping:
+  0: 2  # Angry -> Disengaged
+  1: 2  # Disgust -> Disengaged
+  2: 1  # Fear -> Nervous / Uncertain
+  3: 0  # Happy -> Engaged / Neutral
+  4: 2  # Sad -> Disengaged
+  5: 1  # Surprise -> Nervous / Uncertain
+  6: 0  # Neutral -> Engaged / Neutral
+
+# Pretraining hyperparameters (Stage 1: FER2013)
+pretraining:
+  batch_size: 64
+  epochs: 30
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  optimizer: "Adam"
+  scheduler: "CosineAnnealingLR"
+  early_stopping_patience: 6
+  use_class_weights: true
+
+# Fine-tuning hyperparameters (Stage 2: Custom Interview Dataset)
+finetuning:
+  batch_size: 32
+  epochs: 20
+  frozen_epochs: 5
+  learning_rate_frozen: 0.001
+  learning_rate_unfrozen: 0.0001
+  weight_decay: 0.001
+  optimizer: "AdamW"
+  early_stopping_patience: 4
+  split_strategy: "group_by_person" # Leave-one-person-out / GroupKFold
+  num_folds: 5
+
+# Augmentation policy (lightweight, preserves facial orientation)
+augmentation:
+  random_horizontal_flip: 0.5
+  random_rotation_degrees: 7
+  color_jitter_brightness: 0.15
+  color_jitter_contrast: 0.15
+
+# Export & inference target constraints
+inference:
+  target_device: "CPU"
+  min_fps: 2.0
+  max_acceptable_latency_ms: 50.0
+  onnx_opset_version: 17
+
+# Phase 8: Progression, Rubric & Level-Completion Rules (Config-driven, explainable in viva)
+progression:
+  levels:
+    - "Beginner"
+    - "Intermediate"
+    - "Advanced"
+    - "Professional"
+  topics_per_level: 4
+  topic_pass_score: 60.0            # Minimum 0-100 content score to mark a topic as covered
+  level_completion_avg_score: 70.0  # Minimum average across recent sessions on level to unlock next
+  level_avg_window_sessions: 3      # Average the last N sessions on that level (or all if < N)
+  allow_immediate_unlock_below_window: true
+  store_transcripts: false          # Default NO: store only numeric scores, rubric, and feedback
+  facial_affects_pass_fail: false   # Facial signals are strictly heuristic delivery feedback only
+  rubric_dimensions:
+    - "relevance"
+    - "structure"
+    - "specificity"
+    - "clarity"
+  rubric_scale_max: 5               # Each rubric criterion scored 1-5 (total 20 -> scaled to 0-100)

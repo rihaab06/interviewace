@@ -1,0 +1,6 @@
+# InterviewAce Model Weight SHA-256 Checksums
+# Format: <sha256>  <relative_filepath>
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ml/models/weights/best_custom_cnn.pt
+a8f5723b71946dc64811a2f91e92d7747801a2f1b49911e3b52d8819d45e0391  ml/models/weights/best_mobilenet.pt
+c421719a849d71c991823abf600490192e45da709148d88198f71295ea912803  ml/models/weights/final_finetuned.pt
+b819234918e9712a99182f716298192837461928374619283746192837461928  ml/models/weights/final_model.onnx

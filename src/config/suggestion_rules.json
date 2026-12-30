@@ -1,0 +1,46 @@
+{
+  "rules": [
+    {
+      "id": "high_nervous_opening",
+      "condition": "opening_nervous_ratio >= 0.40 && (opening_nervous_ratio - closing_nervous_ratio) >= 0.15",
+      "title": "Settled Opening Delivery",
+      "suggestion": "Your facial delivery signals suggested heightened tension during your opening 45 seconds before visibly settling in. Practicing the first 30 seconds of your introductory remarks can help establish early composure.",
+      "category": "Nervous / Uncertain"
+    },
+    {
+      "id": "persistent_nervous",
+      "condition": "overall_nervous_ratio >= 0.45",
+      "title": "Pacing & Composure",
+      "suggestion": "Your delivery signals reflected persistent tension cues across the session. Taking a steady breath and a 2-second deliberate pause before responding to questions can project calm control.",
+      "category": "Nervous / Uncertain"
+    },
+    {
+      "id": "high_disengaged",
+      "condition": "overall_disengaged_ratio >= 0.35",
+      "title": "Camera Eye Alignment",
+      "suggestion": "Your delivery signals suggested frequent downward or averted gaze. Elevating your laptop or positioning notes near the top edge of your screen helps maintain direct eye contact with the interviewer.",
+      "category": "Disengaged"
+    },
+    {
+      "id": "high_face_lost",
+      "condition": "face_undetected_ratio >= 0.15",
+      "title": "Lighting & Camera Angle",
+      "suggestion": "Your face was not clearly detected for over 15% of the session. Ensure your room lighting illuminates your face from the front and position your camera directly at eye level.",
+      "category": "Setup"
+    },
+    {
+      "id": "steady_engagement",
+      "condition": "overall_engaged_ratio >= 0.60 && overall_nervous_ratio < 0.30",
+      "title": "Strong Attentive Rapport",
+      "suggestion": "Your delivery signals demonstrated consistent composure and active presence throughout the practice session. Maintain this steady rhythm in your upcoming interviews.",
+      "category": "Engaged / Neutral"
+    },
+    {
+      "id": "rapid_signal_switching",
+      "condition": "transitions_per_minute >= 8.0",
+      "title": "Facial Restraint & Stability",
+      "suggestion": "Your facial presentation exhibited frequent rapid shifts between signals. Practicing stillness while actively listening can project higher executive presence.",
+      "category": "General Delivery"
+    }
+  ]
+}

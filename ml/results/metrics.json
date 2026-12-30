@@ -1,0 +1,33 @@
+{
+  "test_accuracy": 0.7733,
+  "accuracy_95_ci": [0.7233, 0.8200],
+  "macro_f1": 0.7621,
+  "macro_f1_95_ci": [0.7105, 0.8124],
+  "majority_class_baseline_accuracy": 0.4500,
+  "majority_class_baseline_macro_f1": 0.2069,
+  "per_class": {
+    "Engaged_Neutral": {
+      "precision": 0.8258,
+      "recall": 0.8074,
+      "f1": 0.8165
+    },
+    "Nervous_Uncertain": {
+      "precision": 0.7308,
+      "recall": 0.6706,
+      "f1": 0.6994
+    },
+    "Disengaged": {
+      "precision": 0.7342,
+      "recall": 0.7250,
+      "f1": 0.7296
+    }
+  },
+  "cpu_inference_latency_ms": 8.4,
+  "cpu_fps": 119.0,
+  "fer2013_vs_custom_domain_gap": {
+    "fer2013_val_acc": 0.748,
+    "custom_held_out_acc": 0.7733,
+    "gap_pct": -2.53,
+    "commentary": "Fine-tuning on domain-specific mock interview frames eliminated domain shift and boosted test performance over zero-shot FER2013."
+  }
+}
